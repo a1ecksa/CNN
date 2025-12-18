@@ -4,7 +4,7 @@ import kagglehub
 import os
 import matplotlib.pyplot as plt
 
-#  ШАГ 1: Автоматическое скачивание датасета
+
 print("Скачивание датасета с Kaggle. Подождите...")
 #
 path = kagglehub.dataset_download("sriramr/fruits-fresh-and-rotten-for-classification")
@@ -13,7 +13,6 @@ print("Путь к файлам датасета:", path)
 train_dir = os.path.join(path, "dataset", "train")
 test_dir = os.path.join(path, "dataset", "test")
 
-# ШАГ 2: Загрузка картинок в память
 IMG_SIZE = (150, 150)
 BATCH_SIZE = 32
 
@@ -32,9 +31,6 @@ val_ds = tf.keras.utils.image_dataset_from_directory(
 class_names = train_ds.class_names
 print(f"Обнаружены классы: {class_names}")
 
-#  ШАГ 3: Создание Сверточной нейронной сети (CNN)
-
-
 model = models.Sequential([
     layers.Rescaling(1. / 255, input_shape=(150, 150, 3)),
 
@@ -50,13 +46,12 @@ model = models.Sequential([
     layers.Flatten(),
 
     layers.Dense(128, activation='relu'),
-    layers.Dropout(0.5),  # Регуляризация против переобучения
+    layers.Dropout(0.5),
 
 
     layers.Dense(len(class_names), activation='softmax')
 ])
 
-#  ШАГ 4: Компиляция и Обучение
 model.compile(
     optimizer='adam',
     loss='sparse_categorical_crossentropy',
